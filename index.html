@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Foodie - Food Ordering</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- =====================================================
+     LOGIN / REGISTER
+===================================================== -->
+
+<section id="authPage" class="auth-page">
+
+    <div class="auth-image">
+
+        <div class="auth-overlay">
+
+            <h1>🍴 Foodie</h1>
+
+            <p>
+                Delicious food delivered directly to your doorstep.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="auth-box">
+
+        <div class="auth-logo">
+            🍴 <span>Foodie</span>
+        </div>
+
+
+        <!-- Login -->
+
+        <div id="loginForm">
+
+            <h2>Welcome Back 👋</h2>
+
+            <p class="auth-subtitle">
+                Login to continue ordering
+            </p>
+
+            <form onsubmit="loginUser(event)">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter email"
+                    required
+                >
+
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter password"
+                    required
+                >
+
+
+                <button class="primary-btn" type="submit">
+                    Login
+                </button>
+
+            </form>
+
+
+            <p class="switch-auth">
+                Don't have an account?
+                <span onclick="showRegister()">Create Account</span>
+            </p>
+
+            <div class="demo-login">
+
+                <p>Demo Admin Login</p>
+
+                <small>
+                    admin@foodie.com / admin123
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- Register -->
+
+        <div id="registerForm" class="hidden">
+
+            <h2>Create Account 🚀</h2>
+
+            <p class="auth-subtitle">
+                Join Foodie today
+            </p>
+
+            <form onsubmit="registerUser(event)">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Your name"
+                    required
+                >
+
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Your email"
+                    required
+                >
+
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create password"
+                    minlength="6"
+                    required
+                >
+
+
+                <button class="primary-btn" type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <p class="switch-auth">
+
+                Already have an account?
+
+                <span onclick="showLogin()">
+                    Login
+                </span>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN WEBSITE
+===================================================== -->
+
+<div id="app" class="hidden">
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🍴 Foodie
+    </div>
+
+
+    <nav>
+
+        <a onclick="showPage('homePage')">
+            Home
+        </a>
+
+        <a onclick="showPage('menuPage')">
+            Menu
+        </a>
+
+        <a onclick="showPage('ordersPage')">
+            My Orders
+        </a>
+
+    </nav>
+
+
+    <div class="nav-right">
+
+        <button
+            class="nav-cart"
+            onclick="showPage('cartPage')"
+        >
+            🛒
+            <span id="cartCount">0</span>
+        </button>
+
+
+        <div class="profile">
+
+            <button onclick="toggleProfileMenu()">
+                👤 <span id="userName">User</span>
+            </button>
+
+            <div id="profileMenu" class="profile-menu">
+
+                <button onclick="showPage('ordersPage')">
+                    📦 My Orders
+                </button>
+
+                <button
+                    id="adminMenuButton"
+                    onclick="showPage('adminPage')"
+                >
+                    👨‍💼 Admin
+                </button>
+
+                <button onclick="logoutUser()">
+                    🚪 Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HOME PAGE
+===================================================== -->
+
+<main id="homePage" class="page">
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                🔥 50% OFF ON FIRST ORDER
+            </span>
+
+            <h1>
+                Delicious Food
+                <span>At Your Doorstep</span>
+            </h1>
+
+            <p>
+                Discover your favorite dishes from Foodie.
+                Order delicious meals and get them delivered fast.
+            </p>
+
+            <button
+                class="primary-btn hero-button"
+                onclick="showPage('menuPage')"
+            >
+                Explore Menu →
+            </button>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80"
+                alt="Food"
+            >
+
+        </div>
+
+    </section>
+
+
+    <section class="why-section">
+
+        <div class="section-title">
+
+            <span>Why Foodie?</span>
+
+            <h2>
+                Everything You Need
+            </h2>
+
+        </div>
+
+
+        <div class="why-grid">
+
+            <div class="why-card">
+
+                <div>🚀</div>
+
+                <h3>Fast Delivery</h3>
+
+                <p>
+                    Get your favorite food delivered quickly.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div>🥗</div>
+
+                <h3>Fresh Food</h3>
+
+                <p>
+                    Fresh ingredients and delicious meals.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div>💳</div>
+
+                <h3>Easy Payment</h3>
+
+                <p>
+                    Simple and secure checkout experience.
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div>⭐</div>
+
+                <h3>Best Quality</h3>
+
+                <p>
+                    Carefully selected food for you.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     MENU PAGE
+===================================================== -->
+
+<main id="menuPage" class="page hidden">
+
+    <section class="page-header">
+
+        <span>Our Menu</span>
+
+        <h1>
+            Explore Delicious Food 🍴
+        </h1>
+
+        <p>
+            Choose your favorite food and add it to cart.
+        </p>
+
+    </section>
+
+
+    <section class="menu-controls">
+
+        <div class="search-box">
+
+            🔍
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Search food..."
+                oninput="searchFood()"
+            >
+
+        </div>
+
+
+        <div class="categories">
+
+            <button
+                class="category active"
+                onclick="filterFood('all', this)"
+            >
+                All
+            </button>
+
+            <button
+                class="category"
+                onclick="filterFood('pizza', this)"
+            >
+                🍕 Pizza
+            </button>
+
+            <button
+                class="category"
+                onclick="filterFood('burger', this)"
+            >
+                🍔 Burger
+            </button>
+
+            <button
+                class="category"
+                onclick="filterFood('biryani', this)"
+            >
+                🍚 Biryani
+            </button>
+
+            <button
+                class="category"
+                onclick="filterFood('dessert', this)"
+            >
+                🍰 Dessert
+            </button>
+
+            <button
+                class="category"
+                onclick="filterFood('drinks', this)"
+            >
+                🥤 Drinks
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section>
+
+        <div
+            id="foodContainer"
+            class="food-grid"
+        ></div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOD DETAILS PAGE
+===================================================== -->
+
+<main id="detailsPage" class="page hidden">
+
+    <div id="foodDetails"></div>
+
+</main>
+
+
+
+<!-- =====================================================
+     CART PAGE
+===================================================== -->
+
+<main id="cartPage" class="page hidden">
+
+    <section class="page-header">
+
+        <span>Your Cart</span>
+
+        <h1>
+            Shopping Cart 🛒
+        </h1>
+
+        <p>
+            Review your items before checkout.
+        </p>
+
+    </section>
+
+
+    <section class="cart-layout">
+
+        <div id="cartPageItems" class="cart-page-items"></div>
+
+
+        <aside class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <strong id="cartSubtotal">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Delivery</span>
+
+                <strong id="cartDelivery">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Tax</span>
+
+                <strong id="cartTax">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <hr>
+
+
+            <div class="summary-row total-row">
+
+                <span>Total</span>
+
+                <strong id="cartTotal">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <button
+                class="primary-btn full-btn"
+                onclick="goToCheckout()"
+            >
+                Proceed to Checkout
+            </button>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     CHECKOUT PAGE
+===================================================== -->
+
+<main id="checkoutPage" class="page hidden">
+
+    <section class="page-header">
+
+        <span>Checkout</span>
+
+        <h1>
+            Complete Your Order 💳
+        </h1>
+
+        <p>
+            Enter delivery details and place your order.
+        </p>
+
+    </section>
+
+
+    <section class="checkout-layout">
+
+
+        <div class="checkout-form">
+
+            <h2>Delivery Information</h2>
+
+
+            <form onsubmit="placeOrder(event)">
+
+                <div class="two-inputs">
+
+                    <div>
+
+                        <label>Full Name</label>
+
+                        <input
+                            id="checkoutName"
+                            type="text"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label>Phone Number</label>
+
+                        <input
+                            id="checkoutPhone"
+                            type="tel"
+                            pattern="[0-9]{10}"
+                            placeholder="10 digit number"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <label>Address</label>
+
+                <textarea
+                    id="checkoutAddress"
+                    placeholder="House No, Street, Area..."
+                    required
+                ></textarea>
+
+
+                <div class="two-inputs">
+
+                    <div>
+
+                        <label>City</label>
+
+                        <input
+                            id="checkoutCity"
+                            type="text"
+                            value="Madurai"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label>Pincode</label>
+
+                        <input
+                            id="checkoutPincode"
+                            type="text"
+                            pattern="[0-9]{6}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <h2 class="payment-title">
+                    Payment Method
+                </h2>
+
+
+                <div class="payment-options">
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Cash on Delivery"
+                            checked
+                        >
+
+                        <span>
+                            💵 Cash on Delivery
+                        </span>
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="UPI"
+                        >
+
+                        <span>
+                            📱 UPI
+                        </span>
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Card"
+                        >
+
+                        <span>
+                            💳 Card
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn full-btn"
+                >
+                    Place Order 🎉
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <aside class="checkout-summary">
+
+            <h2>Your Order</h2>
+
+            <div id="checkoutItems"></div>
+
+            <hr>
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <strong id="checkoutSubtotal">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Delivery</span>
+
+                <strong id="checkoutDelivery">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Tax</span>
+
+                <strong id="checkoutTax">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row total-row">
+
+                <span>Total</span>
+
+                <strong id="checkoutTotal">
+                    ₹0
+                </strong>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     ORDERS / TRACKING PAGE
+===================================================== -->
+
+<main id="ordersPage" class="page hidden">
+
+    <section class="page-header">
+
+        <span>Order Tracking</span>
+
+        <h1>
+            My Orders 📦
+        </h1>
+
+        <p>
+            Track all your orders here.
+        </p>
+
+    </section>
+
+
+    <section id="ordersContainer"></section>
+
+</main>
+
+
+
+<!-- =====================================================
+     ADMIN DASHBOARD
+===================================================== -->
+
+<main id="adminPage" class="page hidden">
+
+    <section class="page-header">
+
+        <span>Administration</span>
+
+        <h1>
+            Admin Dashboard 👨‍💼
+        </h1>
+
+        <p>
+            Manage food items and customer orders.
+        </p>
+
+    </section>
+
+
+    <!-- Stats -->
+
+    <section class="admin-stats">
+
+        <div class="stat-card">
+
+            <span>🍔</span>
+
+            <div>
+
+                <p>Total Foods</p>
+
+                <h2 id="adminFoodCount">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>📦</span>
+
+            <div>
+
+                <p>Total Orders</p>
+
+                <h2 id="adminOrderCount">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>💰</span>
+
+            <div>
+
+                <p>Total Revenue</p>
+
+                <h2 id="adminRevenue">
+                    ₹0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span>👥</span>
+
+            <div>
+
+                <p>Users</p>
+
+                <h2 id="adminUserCount">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Add Food -->
+
+    <section class="admin-section">
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <span>Menu Management</span>
+
+                <h2>Add New Food</h2>
+
+            </div>
+
+        </div>
+
+
+        <form
+            class="add-food-form"
+            onsubmit="addFood(event)"
+        >
+
+            <input
+                id="foodName"
+                type="text"
+                placeholder="Food name"
+                required
+            >
+
+
+            <select id="foodCategory" required>
+
+                <option value="">
+                    Category
+                </option>
+
+                <option value="pizza">
+                    Pizza
+                </option>
+
+                <option value="burger">
+                    Burger
+                </option>
+
+                <option value="biryani">
+                    Biryani
+                </option>
+
+                <option value="dessert">
+                    Dessert
+                </option>
+
+                <option value="drinks">
+                    Drinks
+                </option>
+
+            </select>
+
+
+            <input
+                id="foodPrice"
+                type="number"
+                placeholder="Price"
+                min="1"
+                required
+            >
+
+
+            <input
+                id="foodImage"
+                type="url"
+                placeholder="Image URL"
+                required
+            >
+
+
+            <input
+                id="foodDescription"
+                type="text"
+                placeholder="Description"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                + Add Food
+            </button>
+
+        </form>
+
+    </section>
+
+
+
+    <!-- Food Management -->
+
+    <section class="admin-section">
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <span>Current Menu</span>
+
+                <h2>Manage Foods</h2>
+
+            </div>
+
+        </div>
+
+
+        <div id="adminFoods"></div>
+
+    </section>
+
+
+
+    <!-- Order Management -->
+
+    <section class="admin-section">
+
+        <div class="admin-section-header">
+
+            <div>
+
+                <span>Customer Orders</span>
+
+                <h2>Manage Orders</h2>
+
+            </div>
+
+        </div>
+
+
+        <div id="adminOrders"></div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-logo">
+        🍴 Foodie
+    </div>
+
+    <p>
+        Fresh food. Fast delivery. Happy customers.
+    </p>
+
+    <p>
+        © 2026 Foodie
+    </p>
+
+</footer>
+
+
+</div>
+
+
+<!-- Toast -->
+
+<div id="toast" class="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
